@@ -1,46 +1,76 @@
 import Link from "next/link";
-import { Droplets, Phone, Mail, MapPin, Clock } from "lucide-react";
+import { Droplets, Phone, Mail, MapPin } from "lucide-react";
+
+const quickLinks = [
+  { label: "Home", href: "/" },
+  { label: "About Us", href: "/about" },
+  { label: "Products", href: "/products" },
+  { label: "Projects", href: "/projects" },
+  { label: "Reviews", href: "/reviews" },
+  { label: "Contact Us", href: "/contact" },
+];
+
+const productLinks = [
+  "Water Tanks",
+  "Swimming Pools",
+  "Pressure Pumps",
+  "Water Filters",
+  "Heat Pumps",
+  "Steam & Sauna",
+];
 
 export default function Footer() {
   return (
-    <footer className="bg-dark-navy text-white">
+    <footer className="relative bg-deep text-white">
+      <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-aqua/40 to-transparent" />
       <div className="max-container py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
-          {/* Company Info */}
-          <div>
-            <div className="flex items-center gap-2 mb-4">
-              <div className="flex items-center justify-center w-10 h-10 rounded-lg bg-white/10">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
+          {/* Company Info + Contact */}
+          <div className="lg:col-span-5">
+            <div className="flex items-center gap-3">
+              <div className="flex items-center justify-center w-10 h-10 rounded-tile bg-white/10">
                 <Droplets className="w-5 h-5 text-white" />
               </div>
               <div>
-                <span className="text-lg font-bold font-heading text-white">
+                <span className="text-lg font-heading font-semibold tracking-tight text-white">
                   Popli Solutions
                 </span>
-                <span className="block text-[10px] font-medium text-white/60 uppercase tracking-wider">
+                <span className="block text-[10px] font-medium text-white/60 uppercase tracking-[0.18em]">
                   Complete Water Solutions
                 </span>
               </div>
             </div>
-            <p className="text-sm text-white/70 leading-relaxed mt-4">
-              Your trusted partner for premium water solutions. We deliver quality,
-              reliability, and innovation in every project.
+            <p className="text-sm text-white/60 leading-relaxed mt-5 max-w-sm">
+              Your trusted partner for premium water solutions. We deliver
+              quality, reliability, and innovation in every project.
             </p>
+            <ul className="mt-6 space-y-3">
+              <li className="flex items-start gap-3">
+                <MapPin className="w-4 h-4 text-aqua mt-0.5 shrink-0" />
+                <span className="text-sm text-white/70">
+                  Plot 17, Sector 12, Gurugram, Haryana 122001
+                </span>
+              </li>
+              <li className="flex items-center gap-3">
+                <Phone className="w-4 h-4 text-aqua shrink-0" />
+                <span className="text-sm text-white/70">+91 98110 45231</span>
+              </li>
+              <li className="flex items-center gap-3">
+                <Mail className="w-4 h-4 text-aqua shrink-0" />
+                <span className="text-sm text-white/70">
+                  info@poplisolutions.com
+                </span>
+              </li>
+            </ul>
           </div>
 
           {/* Quick Links */}
-          <div>
-            <h3 className="text-base font-bold font-heading mb-4 text-white">
+          <div className="lg:col-span-3">
+            <h3 className="text-sm font-heading font-semibold text-white mb-5 tracking-wide">
               Quick Links
             </h3>
             <ul className="space-y-2.5">
-              {[
-                { label: "Home", href: "/" },
-                { label: "About Us", href: "/about" },
-                { label: "Products", href: "/products" },
-                { label: "Projects", href: "/projects" },
-                { label: "Reviews", href: "/reviews" },
-                { label: "Contact Us", href: "/contact" },
-              ].map((item) => (
+              {quickLinks.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
@@ -54,21 +84,12 @@ export default function Footer() {
           </div>
 
           {/* Our Products */}
-          <div>
-            <h3 className="text-base font-bold font-heading mb-4 text-white">
+          <div className="lg:col-span-4">
+            <h3 className="text-sm font-heading font-semibold text-white mb-5 tracking-wide">
               Our Products
             </h3>
             <ul className="space-y-2.5">
-              {[
-                "Water Tanks",
-                "Swimming Pools",
-                "Pressure Pumps",
-                "Water Filters",
-                "Heat Pumps",
-                "Steam & Sauna",
-                "Water Harvesting",
-                "STP Solutions",
-              ].map((item) => (
+              {productLinks.map((item) => (
                 <li key={item}>
                   <Link
                     href="/products"
@@ -78,35 +99,6 @@ export default function Footer() {
                   </Link>
                 </li>
               ))}
-            </ul>
-          </div>
-
-          {/* Contact Info */}
-          <div>
-            <h3 className="text-base font-bold font-heading mb-4 text-white">
-              Contact Us
-            </h3>
-            <ul className="space-y-3.5">
-              <li className="flex items-start gap-3">
-                <MapPin className="w-4 h-4 text-white/60 mt-0.5 shrink-0" />
-                <span className="text-sm text-white/70">
-                  123 Industrial Area, Sector-12, Gurugram, Haryana - 122001
-                </span>
-              </li>
-              <li className="flex items-center gap-3">
-                <Phone className="w-4 h-4 text-white/60 shrink-0" />
-                <span className="text-sm text-white/70">+91 98765 43210</span>
-              </li>
-              <li className="flex items-center gap-3">
-                <Mail className="w-4 h-4 text-white/60 shrink-0" />
-                <span className="text-sm text-white/70">info@poplisolutions.com</span>
-              </li>
-              <li className="flex items-start gap-3">
-                <Clock className="w-4 h-4 text-white/60 mt-0.5 shrink-0" />
-                <span className="text-sm text-white/70">
-                  Mon - Sat: 9:00 AM - 7:00 PM
-                </span>
-              </li>
             </ul>
           </div>
         </div>
@@ -120,13 +112,13 @@ export default function Footer() {
           </p>
           <div className="flex items-center gap-5">
             <Link
-              href="#"
+              href="/privacy"
               className="text-xs text-white/50 hover:text-white transition-colors"
             >
               Privacy Policy
             </Link>
             <Link
-              href="#"
+              href="/terms"
               className="text-xs text-white/50 hover:text-white transition-colors"
             >
               Terms of Service

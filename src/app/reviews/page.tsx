@@ -9,14 +9,14 @@ const reviews = [
     name: "Rajesh Kumar",
     location: "Delhi",
     rating: 5,
-    text: "Excellent service! Installed a 2000L SS water tank and pressure pump. The team was professional and completed the installation in one day. Highly recommended.",
+    text: "Excellent service. Installed a 2000L SS water tank and pressure pump. The team was professional and completed the installation in one day. Highly recommended.",
     project: "Water Tank Installation",
   },
   {
     name: "Priya Sharma",
     location: "Gurugram",
     rating: 5,
-    text: "We got our swimming pool designed and built by Popli Solutions. The quality of work is outstanding. The filtration system works perfectly. Thank you for the wonderful job!",
+    text: "We got our swimming pool designed and built by Popli Solutions. The quality of work is outstanding. The filtration system works perfectly.",
     project: "Swimming Pool Construction",
   },
   {
@@ -37,7 +37,7 @@ const reviews = [
     name: "Anita Verma",
     location: "Ghaziabad",
     rating: 5,
-    text: "The steam bath installation at our home is amazing! Professional team, quality products, and excellent customer service. Popli Solutions delivered exactly what they promised.",
+    text: "The steam bath installation at our home is amazing. Professional team, quality products, and excellent customer service. Popli Solutions delivered exactly what they promised.",
     project: "Steam Bath Installation",
   },
   {
@@ -60,22 +60,24 @@ export default function ReviewsPage() {
   return (
     <>
       {/* Hero Banner */}
-      <section className="relative bg-gradient-to-br from-primary-navy to-dark-navy text-white py-24 overflow-hidden">
-        <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute top-10 right-10 w-72 h-72 rounded-full bg-white/5 blur-3xl" />
-          <div className="absolute bottom-10 left-10 w-96 h-96 rounded-full bg-blue-500/10 blur-3xl" />
-        </div>
-        <div className="max-container relative z-10 text-center">
+      <section className="relative bg-deep text-white py-20 lg:py-24 overflow-hidden">
+        <div className="absolute -top-24 right-[10%] w-96 h-96 rounded-full bg-aqua/10 blur-3xl pointer-events-none" />
+        <div className="absolute bottom-10 left-10 w-72 h-72 rounded-full bg-white/5 blur-3xl pointer-events-none" />
+        <div className="max-container relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
-            <h1 className="text-4xl md:text-5xl font-bold font-heading mb-4">
+            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-aqua">
+              Reviews
+            </span>
+            <h1 className="mt-3 text-4xl md:text-5xl lg:text-6xl font-heading font-semibold tracking-tight">
               Customer Reviews
             </h1>
-            <p className="text-white/80 text-lg max-w-2xl mx-auto">
-              Hear from our satisfied customers about their experience with Popli Solutions
+            <p className="mt-4 max-w-2xl text-white/70 text-lg">
+              Hear from our satisfied customers about their experience with
+              Popli Solutions.
             </p>
           </motion.div>
         </div>
@@ -90,18 +92,15 @@ export default function ReviewsPage() {
             viewport={{ once: true }}
             className="text-center"
           >
-            <div className="inline-flex items-center gap-1 mb-3">
+            <div className="inline-flex items-center gap-1 mb-4">
               {[...Array(5)].map((_, i) => (
-                <Star
-                  key={i}
-                  className="w-6 h-6 fill-yellow-400 text-yellow-400"
-                />
+                <Star key={i} className="w-6 h-6 fill-aqua text-aqua" />
               ))}
             </div>
-            <div className="text-4xl font-bold font-heading text-primary-navy mb-1">
+            <div className="tabular font-heading text-5xl font-semibold text-ink mb-2">
               4.9 / 5.0
             </div>
-            <p className="text-text-secondary">
+            <p className="text-secondary">
               Based on 500+ reviews from our valued customers
             </p>
           </motion.div>
@@ -109,19 +108,22 @@ export default function ReviewsPage() {
       </section>
 
       {/* Reviews Grid */}
-      <section className="py-20 bg-section-bg">
+      <section className="py-20 lg:py-28 bg-section">
         <div className="max-container">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-center mb-12"
+            className="mb-14 max-w-2xl"
           >
-            <h2 className="text-3xl md:text-4xl font-bold font-heading text-primary-navy mb-4">
-              What Our Customers Say
+            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-aqua">
+              Testimonials
+            </span>
+            <h2 className="mt-3 text-3xl md:text-4xl lg:text-5xl font-heading font-semibold tracking-tight text-ink">
+              What our customers say
             </h2>
-            <p className="text-text-secondary max-w-2xl mx-auto">
-              Real feedback from real customers
+            <p className="mt-4 text-secondary leading-relaxed">
+              Real feedback from real customers.
             </p>
           </motion.div>
 
@@ -132,27 +134,24 @@ export default function ReviewsPage() {
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: index * 0.08 }}
-                className="bg-white rounded-[16px] p-6 border border-border/60 shadow-sm hover:shadow-lg transition-all duration-300"
+                transition={{ duration: 0.4, delay: (index % 3) * 0.08 }}
+                className="bg-white rounded-card p-6 hover:bg-mist transition-colors duration-300"
               >
-                <Quote className="w-8 h-8 text-light-blue mb-3" />
+                <Quote className="w-8 h-8 text-aqua/25 mb-4" />
                 <div className="flex items-center gap-0.5 mb-3">
                   {[...Array(review.rating)].map((_, i) => (
-                    <Star
-                      key={i}
-                      className="w-4 h-4 fill-yellow-400 text-yellow-400"
-                    />
+                    <Star key={i} className="w-4 h-4 fill-aqua text-aqua" />
                   ))}
                 </div>
-                <p className="text-sm text-text-secondary leading-relaxed mb-4">
+                <p className="text-sm text-secondary leading-relaxed mb-5">
                   &ldquo;{review.text}&rdquo;
                 </p>
-                <div className="border-t border-border/60 pt-4">
-                  <p className="font-bold text-text-primary text-sm">
+                <div className="border-t border-border pt-4">
+                  <p className="font-semibold text-ink text-sm">
                     {review.name}
                   </p>
-                  <p className="text-xs text-text-secondary">{review.location}</p>
-                  <p className="text-xs text-accent-blue font-medium mt-1">
+                  <p className="text-xs text-secondary">{review.location}</p>
+                  <p className="text-xs text-aqua font-medium mt-1">
                     {review.project}
                   </p>
                 </div>
@@ -163,19 +162,22 @@ export default function ReviewsPage() {
       </section>
 
       {/* Project Stats */}
-      <section className="py-16 bg-white">
+      <section className="py-16 lg:py-20 bg-white">
         <div className="max-container">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-center mb-12"
+            className="mb-12 max-w-2xl"
           >
-            <h2 className="text-3xl md:text-4xl font-bold font-heading text-primary-navy mb-4">
-              Projects Gallery
+            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-aqua">
+              Track record
+            </span>
+            <h2 className="mt-3 text-3xl md:text-4xl font-heading font-semibold tracking-tight text-ink">
+              Projects gallery
             </h2>
-            <p className="text-text-secondary max-w-2xl mx-auto">
-              Our track record speaks for itself
+            <p className="mt-4 text-secondary leading-relaxed">
+              Our track record speaks for itself.
             </p>
           </motion.div>
 
@@ -188,16 +190,16 @@ export default function ReviewsPage() {
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  transition={{ duration: 0.4, delay: index * 0.1 }}
-                  className="text-center p-6 rounded-[16px] bg-section-bg border border-border/60"
+                  transition={{ duration: 0.4, delay: index * 0.08 }}
+                  className="text-center p-6 rounded-card bg-mist"
                 >
-                  <div className="w-14 h-14 mx-auto mb-4 rounded-full bg-light-blue flex items-center justify-center">
-                    <Icon className="w-7 h-7 text-primary-navy" />
+                  <div className="w-14 h-14 mx-auto mb-4 rounded-tile bg-white shadow-card flex items-center justify-center">
+                    <Icon className="w-7 h-7 text-aqua" />
                   </div>
-                  <div className="text-2xl font-bold font-heading text-primary-navy mb-1">
+                  <div className="tabular font-heading text-2xl font-semibold text-ink mb-1">
                     {item.count}
                   </div>
-                  <div className="text-sm text-text-secondary">{item.label}</div>
+                  <div className="text-sm text-secondary">{item.label}</div>
                 </motion.div>
               );
             })}
@@ -206,22 +208,27 @@ export default function ReviewsPage() {
       </section>
 
       {/* CTA */}
-      <section className="py-20 bg-accent-blue text-white">
-        <div className="max-container text-center">
+      <section className="relative py-20 lg:py-24 bg-deep text-white overflow-hidden">
+        <div className="absolute -bottom-40 left-1/2 -translate-x-1/2 w-[700px] h-[400px] rounded-full bg-aqua/15 blur-3xl pointer-events-none" />
+        <div className="max-container relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
+            className="max-w-2xl mx-auto text-center"
           >
-            <h2 className="text-3xl md:text-4xl font-bold font-heading mb-4">
-              Share Your Experience
+            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-aqua">
+              Feedback
+            </span>
+            <h2 className="mt-3 text-3xl md:text-4xl lg:text-5xl font-heading font-semibold tracking-tight">
+              Share your experience
             </h2>
-            <p className="text-white/80 max-w-xl mx-auto mb-8">
+            <p className="mt-4 text-white/70 text-lg max-w-xl mx-auto">
               We value your feedback. Let us know how we did.
             </p>
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2 px-8 py-4 bg-white text-primary-navy font-bold text-sm rounded-[10px] hover:bg-gray-100 transition-all shadow-lg"
+              className="press mt-8 inline-flex items-center gap-2 rounded-button bg-white px-8 py-4 text-sm font-bold text-ink hover:bg-mist"
             >
               Write a Review
               <ArrowRight className="w-4 h-4" />

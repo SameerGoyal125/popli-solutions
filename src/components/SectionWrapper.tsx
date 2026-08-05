@@ -15,8 +15,8 @@ export default function SectionWrapper({
 }: SectionWrapperProps) {
   const bgClasses = {
     white: "bg-white",
-    light: "bg-section-bg",
-    navy: "bg-primary-navy",
+    light: "bg-section",
+    navy: "bg-ink",
   };
 
   return (

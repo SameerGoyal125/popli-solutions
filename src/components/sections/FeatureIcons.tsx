@@ -28,29 +28,31 @@ const features = [
 
 export default function FeatureIcons() {
   return (
-    <section className="py-12 bg-white border-b border-border">
+    <section className="py-10 bg-white border-b border-border">
       <div className="max-container">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+        <div className="grid grid-cols-2 lg:grid-cols-4 lg:divide-x divide-border">
           {features.map((feature, index) => {
             const Icon = feature.icon;
             return (
               <motion.div
                 key={feature.label}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: index * 0.1 }}
-                className="flex flex-col items-center text-center gap-2"
+                transition={{ duration: 0.4, delay: index * 0.08 }}
+                className="flex items-center gap-4 px-2 py-4 lg:px-8"
               >
-                <div className="w-14 h-14 rounded-full bg-light-blue flex items-center justify-center">
-                  <Icon className="w-6 h-6 text-primary-navy" />
+                <div className="w-11 h-11 shrink-0 rounded-tile bg-mist flex items-center justify-center">
+                  <Icon className="w-5 h-5 text-aqua" />
                 </div>
-                <span className="text-sm font-bold text-text-primary font-heading">
-                  {feature.label}
-                </span>
-                <span className="text-xs text-text-secondary hidden sm:block">
-                  {feature.description}
-                </span>
+                <div className="min-w-0">
+                  <span className="block text-sm font-semibold text-ink">
+                    {feature.label}
+                  </span>
+                  <span className="block text-xs text-secondary mt-0.5 truncate">
+                    {feature.description}
+                  </span>
+                </div>
               </motion.div>
             );
           })}

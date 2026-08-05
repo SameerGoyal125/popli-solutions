@@ -12,12 +12,10 @@ interface ButtonProps extends ComponentProps<"a"> {
 }
 
 const variantStyles: Record<ButtonVariant, string> = {
-  primary:
-    "bg-primary-navy text-white hover:bg-dark-navy",
-  secondary:
-    "bg-accent-blue text-white hover:bg-primary-navy",
+  primary: "bg-ink text-white hover:bg-deep",
+  secondary: "bg-aqua text-white hover:bg-ink",
   outline:
-    "bg-transparent text-primary-navy border-2 border-primary-navy hover:bg-primary-navy hover:text-white",
+    "bg-transparent text-ink border-2 border-ink hover:bg-ink hover:text-white",
 };
 
 export default function Button({
@@ -31,7 +29,7 @@ export default function Button({
     <Link
       href={href}
       className={cn(
-        "inline-flex items-center justify-center px-7 py-3.5 font-semibold text-sm rounded-[10px] transition-all duration-200",
+        "press inline-flex items-center justify-center px-7 py-3.5 font-semibold text-sm rounded-button",
         variantStyles[variant],
         className
       )}

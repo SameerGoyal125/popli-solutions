@@ -20,25 +20,26 @@ export default function Header() {
   const pathname = usePathname();
 
   return (
-    <header className="sticky top-0 z-50 w-full bg-white border-b border-border shadow-sm">
+    <header className="sticky top-0 z-50 w-full border-b border-border bg-white/85 backdrop-blur-md">
       <div className="max-container flex h-20 items-center justify-between">
         {/* Logo */}
-        <Link href="/" className="flex items-center gap-2 group" aria-label="Popli Solutions Home">
-          <div className="flex items-center justify-center w-10 h-10 rounded-lg bg-primary-navy text-white">
+        <Link href="/" className="flex items-center gap-3 group" aria-label="Popli Solutions Home">
+          <div className="flex items-center justify-center w-10 h-10 rounded-tile bg-ink text-white group-hover:bg-deep transition-colors">
             <Droplets className="w-5 h-5" />
           </div>
           <div className="flex flex-col">
-            <span className="text-lg font-bold text-primary-navy font-heading leading-tight">
+            <span className="flex items-center gap-1.5 text-lg font-heading font-semibold tracking-tight text-ink leading-tight">
               Popli Solutions
+              <span className="w-1.5 h-1.5 rounded-full bg-aqua" />
             </span>
-            <span className="text-[10px] font-medium text-text-secondary uppercase tracking-wider leading-tight">
+            <span className="text-[10px] font-medium text-secondary uppercase tracking-[0.18em] leading-tight">
               Complete Water Solutions
             </span>
           </div>
         </Link>
 
         {/* Desktop Navigation */}
-        <nav className="hidden lg:flex items-center gap-8" aria-label="Main navigation">
+        <nav className="hidden lg:flex items-center gap-7" aria-label="Main navigation">
           {navItems.map((item) => {
             const isActive = pathname === item.href;
             return (
@@ -47,15 +48,15 @@ export default function Header() {
                 href={item.href}
                 className={`relative text-sm font-medium transition-colors duration-200 ${
                   isActive
-                    ? "text-primary-navy"
-                    : "text-text-secondary hover:text-primary-navy"
+                    ? "text-ink"
+                    : "text-secondary hover:text-ink"
                 }`}
               >
                 {item.label}
                 {isActive && (
                   <motion.span
                     layoutId="activeNav"
-                    className="absolute -bottom-1 left-0 right-0 h-0.5 bg-primary-navy rounded-full"
+                    className="absolute -bottom-1.5 left-0 right-0 h-0.5 bg-aqua rounded-full"
                   />
                 )}
               </Link>
@@ -66,14 +67,14 @@ export default function Header() {
         {/* Desktop CTA */}
         <Link
           href="/contact"
-          className="hidden lg:inline-flex items-center px-6 py-3 bg-primary-navy text-white font-semibold text-sm rounded-[10px] hover:bg-dark-navy transition-colors duration-200"
+          className="press hidden lg:inline-flex items-center rounded-button bg-ink px-5 py-2.5 text-sm font-semibold text-white hover:bg-deep"
         >
           Get a Quote
         </Link>
 
         {/* Mobile Menu Button */}
         <button
-          className="lg:hidden flex items-center justify-center w-10 h-10 text-text-primary"
+          className="lg:hidden press flex items-center justify-center w-10 h-10 text-text-primary"
           onClick={() => setMobileOpen(!mobileOpen)}
           aria-label={mobileOpen ? "Close menu" : "Open menu"}
           aria-expanded={mobileOpen}
@@ -99,10 +100,10 @@ export default function Header() {
                     key={item.href}
                     href={item.href}
                     onClick={() => setMobileOpen(false)}
-                    className={`px-4 py-3 rounded-lg text-sm font-medium transition-colors ${
+                    className={`px-4 py-3 rounded-tile text-sm font-medium transition-colors ${
                       isActive
-                        ? "bg-light-blue text-primary-navy"
-                        : "text-text-secondary hover:bg-gray-50 hover:text-primary-navy"
+                        ? "bg-mist text-ink"
+                        : "text-secondary hover:bg-section hover:text-ink"
                     }`}
                   >
                     {item.label}
@@ -112,7 +113,7 @@ export default function Header() {
               <Link
                 href="/contact"
                 onClick={() => setMobileOpen(false)}
-                className="mt-2 px-6 py-3 bg-primary-navy text-white font-semibold text-sm rounded-[10px] text-center hover:bg-dark-navy transition-colors"
+                className="press mt-2 rounded-button bg-ink px-6 py-3 text-center text-sm font-semibold text-white hover:bg-deep"
               >
                 Get a Quote
               </Link>

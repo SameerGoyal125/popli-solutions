@@ -15,6 +15,7 @@ import {
   Check,
 } from "lucide-react";
 import Link from "next/link";
+import Image from "next/image";
 
 const categories = [
   { id: "water-tanks", label: "Water Tanks", icon: Droplets },
@@ -28,9 +29,21 @@ const categories = [
   { id: "stp-solutions", label: "STP Solutions", icon: Recycle },
 ];
 
+const imageSeeds: Record<string, string> = {
+  "water-tanks": "ss-tank",
+  "swimming-pools": "pool-build",
+  "pressure-pumps": "pump-unit",
+  "water-filters": "filter-unit",
+  "heat-pumps": "heat-pump",
+  "steam-bath": "steam-room",
+  "sauna-bath": "sauna-room",
+  "water-harvesting": "rain-harvest",
+  "stp-solutions": "stp-plant",
+};
+
 const productData: Record<
   string,
-  { title: string; description: string; features: string[]; image: string }
+  { title: string; description: string; features: string[] }
 > = {
   "water-tanks": {
     title: "Stainless Steel Water Tanks",
@@ -44,7 +57,6 @@ const productData: Record<
       "Easy installation and maintenance",
       "10-year warranty",
     ],
-    image: "water-tank",
   },
   "swimming-pools": {
     title: "Swimming Pools",
@@ -58,7 +70,6 @@ const productData: Record<
       "Heating systems available",
       "Regular maintenance packages",
     ],
-    image: "pool",
   },
   "pressure-pumps": {
     title: "Pressure Pumps",
@@ -72,7 +83,6 @@ const productData: Record<
       "Thermal overload protection",
       "2-year warranty",
     ],
-    image: "pump",
   },
   "water-filters": {
     title: "Water Filters & Purification Systems",
@@ -86,7 +96,6 @@ const productData: Record<
       "Food-grade plastic components",
       "Annual maintenance contracts",
     ],
-    image: "filter",
   },
   "heat-pumps": {
     title: "Heat Pumps",
@@ -100,7 +109,6 @@ const productData: Record<
       "Eco-friendly refrigerant",
       "Suitable for pools & homes",
     ],
-    image: "heat-pump",
   },
   "steam-bath": {
     title: "Steam Bath Systems",
@@ -114,7 +122,6 @@ const productData: Record<
       "Safety auto shut-off",
       "Compact design",
     ],
-    image: "steam",
   },
   "sauna-bath": {
     title: "Sauna Bath Systems",
@@ -128,7 +135,6 @@ const productData: Record<
       "Built-in audio system",
       "Quick heat-up time",
     ],
-    image: "sauna",
   },
   "water-harvesting": {
     title: "Water Harvesting Systems",
@@ -142,7 +148,6 @@ const productData: Record<
       "Custom designs for any property",
       "Government subsidy eligible",
     ],
-    image: "harvesting",
   },
   "stp-solutions": {
     title: "STP Solutions",
@@ -156,7 +161,6 @@ const productData: Record<
       "Remote monitoring capability",
       "CPCB compliant",
     ],
-    image: "stp",
   },
 };
 
@@ -164,33 +168,36 @@ export default function ProductsPage() {
   const [activeCategory, setActiveCategory] = useState("water-tanks");
 
   const activeProduct = productData[activeCategory];
+  const ActiveIcon =
+    categories.find((c) => c.id === activeCategory)?.icon ?? Droplets;
 
   return (
     <>
       {/* Hero Banner */}
-      <section className="relative bg-gradient-to-br from-primary-navy to-dark-navy text-white py-24 overflow-hidden">
-        <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute top-10 left-10 w-72 h-72 rounded-full bg-white/5 blur-3xl" />
-          <div className="absolute bottom-10 right-10 w-96 h-96 rounded-full bg-blue-500/10 blur-3xl" />
-        </div>
-        <div className="max-container relative z-10 text-center">
+      <section className="relative bg-deep text-white py-20 lg:py-24 overflow-hidden">
+        <div className="absolute -top-24 right-[10%] w-96 h-96 rounded-full bg-aqua/10 blur-3xl pointer-events-none" />
+        <div className="absolute bottom-10 left-10 w-72 h-72 rounded-full bg-white/5 blur-3xl pointer-events-none" />
+        <div className="max-container relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
-            <h1 className="text-4xl md:text-5xl font-bold font-heading mb-4">
+            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-aqua">
+              Products
+            </span>
+            <h1 className="mt-3 text-4xl md:text-5xl lg:text-6xl font-heading font-semibold tracking-tight">
               Our Products
             </h1>
-            <p className="text-white/80 text-lg max-w-2xl mx-auto">
-              Comprehensive range of premium water solutions for every need
+            <p className="mt-4 max-w-2xl text-white/70 text-lg">
+              Comprehensive range of premium water solutions for every need.
             </p>
           </motion.div>
         </div>
       </section>
 
       {/* Products Section */}
-      <section className="py-20 bg-white">
+      <section className="py-20 lg:py-28 bg-white">
         <div className="max-container">
           <div className="flex flex-col lg:flex-row gap-10">
             {/* Sidebar */}
@@ -200,9 +207,11 @@ export default function ProductsPage() {
               transition={{ duration: 0.5 }}
               className="lg:w-72 shrink-0"
             >
-              <div className="lg:sticky lg:top-28 bg-white rounded-[16px] border border-border/60 shadow-sm overflow-hidden">
-                <div className="p-4 bg-primary-navy text-white">
-                  <h3 className="font-bold font-heading text-sm">Categories</h3>
+              <div className="lg:sticky lg:top-28 bg-section rounded-card overflow-hidden">
+                <div className="p-4 bg-ink text-white">
+                  <h3 className="font-heading font-semibold text-sm">
+                    Categories
+                  </h3>
                 </div>
                 <nav className="p-2">
                   {categories.map((cat) => {
@@ -212,10 +221,10 @@ export default function ProductsPage() {
                       <button
                         key={cat.id}
                         onClick={() => setActiveCategory(cat.id)}
-                        className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition-all duration-200 text-left ${
+                        className={`w-full flex items-center gap-3 px-4 py-3 rounded-tile text-sm font-medium transition-all duration-200 text-left ${
                           isActive
-                            ? "bg-light-blue text-primary-navy"
-                            : "text-text-secondary hover:bg-gray-50 hover:text-primary-navy"
+                            ? "bg-ink text-white"
+                            : "text-secondary hover:bg-white hover:text-ink"
                         }`}
                       >
                         <Icon className="w-4 h-4 shrink-0" />
@@ -238,55 +247,37 @@ export default function ProductsPage() {
                 >
                   <div className="grid lg:grid-cols-2 gap-8 mb-8">
                     {/* Product Image */}
-                    <div className="rounded-[16px] overflow-hidden bg-gradient-to-br from-light-blue to-white border border-border/50 shadow-md h-72 lg:h-96 flex items-center justify-center">
-                      <div className="text-center">
-                        {activeProduct.image === "water-tank" && (
-                          <Droplets className="w-20 h-20 text-primary-navy mx-auto mb-3" />
-                        )}
-                        {activeProduct.image === "pool" && (
-                          <Waves className="w-20 h-20 text-primary-navy mx-auto mb-3" />
-                        )}
-                        {activeProduct.image === "pump" && (
-                          <Wind className="w-20 h-20 text-primary-navy mx-auto mb-3" />
-                        )}
-                        {activeProduct.image === "filter" && (
-                          <Filter className="w-20 h-20 text-primary-navy mx-auto mb-3" />
-                        )}
-                        {activeProduct.image === "heat-pump" && (
-                          <Thermometer className="w-20 h-20 text-primary-navy mx-auto mb-3" />
-                        )}
-                        {activeProduct.image === "steam" && (
-                          <Bath className="w-20 h-20 text-primary-navy mx-auto mb-3" />
-                        )}
-                        {activeProduct.image === "sauna" && (
-                          <Bath className="w-20 h-20 text-primary-navy mx-auto mb-3" />
-                        )}
-                        {activeProduct.image === "harvesting" && (
-                          <CloudRain className="w-20 h-20 text-primary-navy mx-auto mb-3" />
-                        )}
-                        {activeProduct.image === "stp" && (
-                          <Recycle className="w-20 h-20 text-primary-navy mx-auto mb-3" />
-                        )}
-                        <p className="text-sm font-semibold text-primary-navy">
-                          {activeProduct.title}
-                        </p>
+                    <div className="relative rounded-card overflow-hidden h-72 lg:h-96 shadow-card">
+                      <Image
+                        src={`https://picsum.photos/seed/${imageSeeds[activeCategory]}/1600/1200`}
+                        alt={activeProduct.title}
+                        fill
+                        sizes="(max-width: 1024px) 100vw, 50vw"
+                        className="object-cover"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-ink/55 to-transparent" />
+                      <div className="absolute bottom-4 left-4 w-14 h-14 rounded-tile bg-white/90 backdrop-blur flex items-center justify-center shadow-card">
+                        <ActiveIcon className="w-7 h-7 text-ink" />
                       </div>
+                      <span className="absolute bottom-5 right-4 rounded-tile bg-ink/70 backdrop-blur text-white text-xs font-semibold px-3 py-1.5">
+                        {activeProduct.title}
+                      </span>
                     </div>
 
                     {/* Product Info */}
                     <div className="flex flex-col justify-center">
-                      <h2 className="text-2xl md:text-3xl font-bold font-heading text-primary-navy mb-4">
+                      <h2 className="text-2xl md:text-3xl font-heading font-semibold tracking-tight text-ink mb-4">
                         {activeProduct.title}
                       </h2>
-                      <p className="text-text-secondary leading-relaxed mb-6">
+                      <p className="text-secondary leading-relaxed mb-6">
                         {activeProduct.description}
                       </p>
 
                       <div className="space-y-2.5 mb-8">
                         {activeProduct.features.map((feature) => (
                           <div key={feature} className="flex items-start gap-3">
-                            <div className="w-5 h-5 rounded-full bg-light-blue flex items-center justify-center shrink-0 mt-0.5">
-                              <Check className="w-3 h-3 text-primary-navy" />
+                            <div className="w-5 h-5 rounded-full bg-mist flex items-center justify-center shrink-0 mt-0.5">
+                              <Check className="w-3 h-3 text-aqua" />
                             </div>
                             <span className="text-sm text-text-primary">{feature}</span>
                           </div>
@@ -295,7 +286,7 @@ export default function ProductsPage() {
 
                       <Link
                         href="/contact"
-                        className="inline-flex items-center gap-2 px-6 py-3 bg-primary-navy text-white font-semibold text-sm rounded-[10px] hover:bg-dark-navy transition-all w-fit"
+                        className="press inline-flex items-center gap-2 rounded-button bg-ink px-6 py-3 text-sm font-semibold text-white hover:bg-deep w-fit"
                       >
                         Enquire Now
                         <ArrowRight className="w-4 h-4" />
@@ -307,7 +298,7 @@ export default function ProductsPage() {
 
               {/* All Products Grid */}
               <div className="mt-16">
-                <h3 className="text-xl font-bold font-heading text-primary-navy mb-6">
+                <h3 className="text-xl font-heading font-semibold text-ink mb-6">
                   Browse All Products
                 </h3>
                 <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
@@ -318,10 +309,10 @@ export default function ProductsPage() {
                       <button
                         key={cat.id}
                         onClick={() => setActiveCategory(cat.id)}
-                        className={`flex flex-col items-center gap-2 p-5 rounded-[16px] border transition-all duration-200 ${
+                        className={`press flex flex-col items-center gap-2 p-5 rounded-card border transition-all duration-200 ${
                           isActive
-                            ? "bg-primary-navy text-white border-primary-navy shadow-lg"
-                            : "bg-white text-text-primary border-border/60 hover:border-primary-navy/30 hover:shadow-md"
+                            ? "bg-ink text-white border-ink shadow-card"
+                            : "bg-section text-text-primary border-transparent hover:border-aqua/40 hover:shadow-card"
                         }`}
                       >
                         <Icon className="w-6 h-6" />
@@ -339,22 +330,27 @@ export default function ProductsPage() {
       </section>
 
       {/* CTA */}
-      <section className="py-20 bg-accent-blue text-white">
-        <div className="max-container text-center">
+      <section className="relative py-20 lg:py-24 bg-deep text-white overflow-hidden">
+        <div className="absolute -bottom-40 left-1/2 -translate-x-1/2 w-[700px] h-[400px] rounded-full bg-aqua/15 blur-3xl pointer-events-none" />
+        <div className="max-container relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
+            className="max-w-2xl mx-auto text-center"
           >
-            <h2 className="text-3xl md:text-4xl font-bold font-heading mb-4">
-              Need Help Choosing?
+            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-aqua">
+              Expert advice
+            </span>
+            <h2 className="mt-3 text-3xl md:text-4xl lg:text-5xl font-heading font-semibold tracking-tight">
+              Need help choosing?
             </h2>
-            <p className="text-white/80 max-w-xl mx-auto mb-8">
-              Our experts can help you select the right product for your needs
+            <p className="mt-4 text-white/70 text-lg max-w-xl mx-auto">
+              Our experts can help you select the right product for your needs.
             </p>
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2 px-8 py-4 bg-white text-primary-navy font-bold text-sm rounded-[10px] hover:bg-gray-100 transition-all shadow-lg"
+              className="press mt-8 inline-flex items-center gap-2 rounded-button bg-white px-8 py-4 text-sm font-bold text-ink hover:bg-mist"
             >
               Contact Our Team
               <ArrowRight className="w-4 h-4" />

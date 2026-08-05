@@ -1,9 +1,18 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Shield, Eye, Heart, Target, Award, Users, Wrench, HeadphonesIcon } from "lucide-react";
+import {
+  Eye,
+  Heart,
+  Target,
+  Award,
+  Users,
+  Wrench,
+  HeadphonesIcon,
+  ArrowRight,
+} from "lucide-react";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import Image from "next/image";
 
 const timeline = [
   {
@@ -40,7 +49,7 @@ const timeline = [
 
 const values = [
   {
-    icon: Shield,
+    icon: Target,
     title: "Mission",
     description:
       "To deliver world-class water solutions that enhance quality of life while promoting water conservation and sustainability.",
@@ -70,56 +79,59 @@ export default function AboutPage() {
   return (
     <>
       {/* Hero Banner */}
-      <section className="relative bg-gradient-to-br from-primary-navy to-dark-navy text-white py-24 overflow-hidden">
-        <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute top-10 right-10 w-72 h-72 rounded-full bg-white/5 blur-3xl" />
-          <div className="absolute bottom-10 left-10 w-96 h-96 rounded-full bg-blue-500/10 blur-3xl" />
-        </div>
-        <div className="max-container relative z-10 text-center">
+      <section className="relative bg-deep text-white py-20 lg:py-24 overflow-hidden">
+        <div className="absolute -top-24 right-[10%] w-96 h-96 rounded-full bg-aqua/10 blur-3xl pointer-events-none" />
+        <div className="absolute bottom-10 left-10 w-72 h-72 rounded-full bg-white/5 blur-3xl pointer-events-none" />
+        <div className="max-container relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
-            <h1 className="text-4xl md:text-5xl font-bold font-heading mb-4">
+            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-aqua">
+              Our story
+            </span>
+            <h1 className="mt-3 text-4xl md:text-5xl lg:text-6xl font-heading font-semibold tracking-tight">
               About Us
             </h1>
-            <p className="text-white/80 text-lg max-w-2xl mx-auto">
-              Learn about our journey, mission, and commitment to providing premium water solutions
+            <p className="mt-4 max-w-2xl text-white/70 text-lg">
+              Learn about our journey, mission, and commitment to providing
+              premium water solutions.
             </p>
           </motion.div>
         </div>
       </section>
 
       {/* Who We Are */}
-      <section className="py-20 bg-white">
+      <section className="py-20 lg:py-28 bg-white">
         <div className="max-container">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
+          <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
             <motion.div
               initial={{ opacity: 0, x: -30 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
             >
-              <span className="text-sm font-bold text-accent-blue uppercase tracking-wider">
-                Who We Are
+              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-aqua">
+                Who we are
               </span>
-              <h2 className="text-3xl md:text-4xl font-bold font-heading text-primary-navy mt-3 mb-6">
-                India&apos;s Trusted Water Solutions Provider
+              <h2 className="mt-3 text-3xl md:text-4xl font-heading font-semibold tracking-tight text-ink mb-6">
+                India&apos;s trusted water solutions provider
               </h2>
-              <p className="text-text-secondary leading-relaxed mb-4">
-                Popli Solutions has been at the forefront of the water solutions industry since 2014,
-                providing premium quality products and services to residential, commercial, and industrial
-                clients across India.
+              <p className="text-secondary leading-relaxed mb-4">
+                Popli Solutions has been at the forefront of the water
+                solutions industry since 2014, providing premium quality
+                products and services to residential, commercial, and
+                industrial clients across India.
               </p>
-              <p className="text-text-secondary leading-relaxed mb-6">
-                From stainless steel water tanks to advanced water treatment systems, we offer
-                comprehensive solutions designed to meet the highest standards of quality, durability,
-                and performance.
+              <p className="text-secondary leading-relaxed mb-8">
+                From stainless steel water tanks to advanced water treatment
+                systems, we offer comprehensive solutions designed to meet the
+                highest standards of quality, durability, and performance.
               </p>
               <Link
                 href="/products"
-                className="inline-flex items-center gap-2 px-6 py-3 bg-primary-navy text-white font-semibold text-sm rounded-[10px] hover:bg-dark-navy transition-all"
+                className="press inline-flex items-center gap-2 rounded-button bg-ink px-6 py-3 text-sm font-semibold text-white hover:bg-deep"
               >
                 Explore Our Products
                 <ArrowRight className="w-4 h-4" />
@@ -133,13 +145,22 @@ export default function AboutPage() {
               transition={{ duration: 0.6 }}
               className="relative"
             >
-              <div className="rounded-2xl overflow-hidden shadow-xl bg-gradient-to-br from-light-blue to-white border border-border/50 h-80 flex items-center justify-center">
-                <div className="text-center">
-                  <div className="w-24 h-24 mx-auto rounded-full bg-primary-navy/10 flex items-center justify-center mb-4">
-                    <Shield className="w-12 h-12 text-primary-navy" />
-                  </div>
-                  <p className="text-lg font-bold font-heading text-primary-navy">Popli Solutions</p>
-                  <p className="text-sm text-text-secondary">Complete Water Solutions</p>
+              <div className="relative rounded-card overflow-hidden shadow-card-hover h-80 lg:h-96">
+                <Image
+                  src="https://picsum.photos/seed/team-water/1600/1200"
+                  alt="Popli Solutions team on site"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-ink/50 to-transparent" />
+              </div>
+              <div className="absolute -bottom-6 left-6 bg-white rounded-tile shadow-card-hover px-5 py-4">
+                <div className="tabular font-heading text-2xl font-semibold text-ink leading-none">
+                  Since 2014
+                </div>
+                <div className="mt-1 text-xs text-secondary">
+                  500+ projects delivered
                 </div>
               </div>
             </motion.div>
@@ -148,7 +169,7 @@ export default function AboutPage() {
       </section>
 
       {/* Stats */}
-      <section className="py-16 bg-section-bg">
+      <section className="py-16 lg:py-20 bg-section">
         <div className="max-container">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             {stats.map((stat, index) => {
@@ -159,16 +180,16 @@ export default function AboutPage() {
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  transition={{ duration: 0.4, delay: index * 0.1 }}
+                  transition={{ duration: 0.4, delay: index * 0.08 }}
                   className="text-center"
                 >
-                  <div className="w-12 h-12 mx-auto mb-3 rounded-full bg-light-blue flex items-center justify-center">
-                    <Icon className="w-6 h-6 text-primary-navy" />
+                  <div className="w-12 h-12 mx-auto mb-4 rounded-tile bg-mist flex items-center justify-center">
+                    <Icon className="w-6 h-6 text-aqua" />
                   </div>
-                  <div className="text-3xl font-bold font-heading text-primary-navy mb-1">
+                  <div className="tabular font-heading text-3xl font-semibold text-ink mb-1">
                     {stat.value}
                   </div>
-                  <div className="text-sm text-text-secondary">{stat.label}</div>
+                  <div className="text-sm text-secondary">{stat.label}</div>
                 </motion.div>
               );
             })}
@@ -177,23 +198,26 @@ export default function AboutPage() {
       </section>
 
       {/* Mission Vision Values */}
-      <section className="py-20 bg-white">
+      <section className="py-20 lg:py-28 bg-white">
         <div className="max-container">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-center mb-14"
+            className="mb-14 max-w-2xl"
           >
-            <h2 className="text-3xl md:text-4xl font-bold font-heading text-primary-navy mb-4">
-              Our Core Principles
+            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-aqua">
+              What drives us
+            </span>
+            <h2 className="mt-3 text-3xl md:text-4xl lg:text-5xl font-heading font-semibold tracking-tight text-ink">
+              Our core principles
             </h2>
-            <p className="text-text-secondary max-w-2xl mx-auto">
-              Driven by purpose, guided by values
+            <p className="mt-4 text-secondary leading-relaxed">
+              Driven by purpose, guided by values.
             </p>
           </motion.div>
 
-          <div className="grid md:grid-cols-3 gap-8">
+          <div className="grid md:grid-cols-3 gap-6">
             {values.map((item, index) => {
               const Icon = item.icon;
               return (
@@ -202,16 +226,16 @@ export default function AboutPage() {
                   initial={{ opacity: 0, y: 30 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  transition={{ duration: 0.4, delay: index * 0.1 }}
-                  className="p-8 rounded-[16px] border border-border/60 bg-white shadow-sm hover:shadow-lg transition-all duration-300"
+                  transition={{ duration: 0.4, delay: index * 0.08 }}
+                  className="bg-section rounded-card p-8 hover:bg-mist transition-colors duration-300"
                 >
-                  <div className="w-14 h-14 rounded-xl bg-light-blue flex items-center justify-center mb-5">
-                    <Icon className="w-7 h-7 text-primary-navy" />
+                  <div className="w-14 h-14 rounded-tile bg-white shadow-card flex items-center justify-center mb-6">
+                    <Icon className="w-7 h-7 text-aqua" />
                   </div>
-                  <h3 className="text-xl font-bold font-heading text-primary-navy mb-3">
+                  <h3 className="text-xl font-heading font-semibold text-ink mb-3">
                     {item.title}
                   </h3>
-                  <p className="text-text-secondary leading-relaxed">
+                  <p className="text-secondary leading-relaxed">
                     {item.description}
                   </p>
                 </motion.div>
@@ -222,19 +246,22 @@ export default function AboutPage() {
       </section>
 
       {/* Journey Timeline */}
-      <section className="py-20 bg-section-bg">
+      <section className="py-20 lg:py-28 bg-section">
         <div className="max-container">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-center mb-14"
+            className="mb-14 max-w-2xl"
           >
-            <h2 className="text-3xl md:text-4xl font-bold font-heading text-primary-navy mb-4">
-              Our Journey
+            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-aqua">
+              Milestones
+            </span>
+            <h2 className="mt-3 text-3xl md:text-4xl lg:text-5xl font-heading font-semibold tracking-tight text-ink">
+              Our journey
             </h2>
-            <p className="text-text-secondary max-w-2xl mx-auto">
-              Milestones that have shaped our story
+            <p className="mt-4 text-secondary leading-relaxed">
+              Milestones that have shaped our story.
             </p>
           </motion.div>
 
@@ -256,19 +283,23 @@ export default function AboutPage() {
                 >
                   {/* Content */}
                   <div
-                    className={`flex-1 p-6 rounded-[16px] bg-white border border-border/60 shadow-sm ${
+                    className={`flex-1 p-6 rounded-card bg-white shadow-card ${
                       index % 2 === 0 ? "md:text-right" : "md:text-left"
                     }`}
                   >
-                    <span className="text-sm font-bold text-accent-blue">{item.year}</span>
-                    <h3 className="text-lg font-bold font-heading text-primary-navy mt-1 mb-2">
+                    <span className="tabular font-heading font-semibold text-aqua text-sm">
+                      {item.year}
+                    </span>
+                    <h3 className="text-lg font-heading font-semibold text-ink mt-1 mb-2">
                       {item.title}
                     </h3>
-                    <p className="text-sm text-text-secondary">{item.description}</p>
+                    <p className="text-sm text-secondary">
+                      {item.description}
+                    </p>
                   </div>
 
                   {/* Center dot */}
-                  <div className="hidden md:flex absolute left-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-primary-navy border-4 border-white shadow z-10" />
+                  <div className="hidden md:flex absolute left-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-ink border-4 border-white shadow z-10" />
 
                   {/* Spacer for alignment */}
                   <div className="flex-1 hidden md:block" />
@@ -280,22 +311,27 @@ export default function AboutPage() {
       </section>
 
       {/* CTA */}
-      <section className="py-20 bg-accent-blue text-white">
-        <div className="max-container text-center">
+      <section className="relative py-20 lg:py-24 bg-deep text-white overflow-hidden">
+        <div className="absolute -bottom-40 left-1/2 -translate-x-1/2 w-[700px] h-[400px] rounded-full bg-aqua/15 blur-3xl pointer-events-none" />
+        <div className="max-container relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
+            className="max-w-2xl mx-auto text-center"
           >
-            <h2 className="text-3xl md:text-4xl font-bold font-heading mb-4">
-              Want to Work With Us?
+            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-aqua">
+              Let&apos;s talk
+            </span>
+            <h2 className="mt-3 text-3xl md:text-4xl lg:text-5xl font-heading font-semibold tracking-tight">
+              Want to work with us?
             </h2>
-            <p className="text-white/80 max-w-xl mx-auto mb-8">
-              Get in touch to discuss your water solutions requirements
+            <p className="mt-4 text-white/70 text-lg max-w-xl mx-auto">
+              Get in touch to discuss your water solutions requirements.
             </p>
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2 px-8 py-4 bg-white text-primary-navy font-bold text-sm rounded-[10px] hover:bg-gray-100 transition-all shadow-lg"
+              className="press mt-8 inline-flex items-center gap-2 rounded-button bg-white px-8 py-4 text-sm font-bold text-ink hover:bg-mist"
             >
               Contact Us Today
               <ArrowRight className="w-4 h-4" />

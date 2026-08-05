@@ -1,7 +1,15 @@
 "use client";
 
+import { useState } from "react";
 import { motion } from "framer-motion";
-import { Phone, Mail, MapPin, Clock, Send, SendHorizonal } from "lucide-react";
+import {
+  Phone,
+  Mail,
+  MapPin,
+  Clock,
+  SendHorizonal,
+  CheckCircle2,
+} from "lucide-react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -20,7 +28,7 @@ const contactInfo = [
   {
     icon: Phone,
     title: "Phone",
-    details: ["+91 98765 43210", "+91 98765 43211"],
+    details: ["+91 98110 45231", "+91 98110 45232"],
   },
   {
     icon: Mail,
@@ -30,22 +38,17 @@ const contactInfo = [
   {
     icon: MapPin,
     title: "Address",
-    details: [
-      "123 Industrial Area, Sector-12",
-      "Gurugram, Haryana - 122001",
-    ],
+    details: ["Plot 17, Sector 12", "Gurugram, Haryana 122001"],
   },
   {
     icon: Clock,
     title: "Business Hours",
-    details: [
-      "Mon - Sat: 9:00 AM - 7:00 PM",
-      "Sunday: Closed",
-    ],
+    details: ["Mon - Sat: 9:00 AM - 7:00 PM", "Sunday: Closed"],
   },
 ];
 
 export default function ContactPage() {
+  const [submitted, setSubmitted] = useState(false);
   const {
     register,
     handleSubmit,
@@ -55,33 +58,33 @@ export default function ContactPage() {
     resolver: zodResolver(contactSchema),
   });
 
-  const onSubmit = async (data: ContactForm) => {
+  const onSubmit = async () => {
     // Simulate form submission
     await new Promise((resolve) => setTimeout(resolve, 1000));
-    console.log("Form data:", data);
     reset();
-    alert("Thank you! We will get back to you shortly.");
+    setSubmitted(true);
   };
 
   return (
     <>
       {/* Hero Banner */}
-      <section className="relative bg-gradient-to-br from-primary-navy to-dark-navy text-white py-24 overflow-hidden">
-        <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute top-10 right-10 w-72 h-72 rounded-full bg-white/5 blur-3xl" />
-          <div className="absolute bottom-10 left-10 w-96 h-96 rounded-full bg-blue-500/10 blur-3xl" />
-        </div>
-        <div className="max-container relative z-10 text-center">
+      <section className="relative bg-deep text-white py-20 lg:py-24 overflow-hidden">
+        <div className="absolute -top-24 right-[10%] w-96 h-96 rounded-full bg-aqua/10 blur-3xl pointer-events-none" />
+        <div className="absolute bottom-10 left-10 w-72 h-72 rounded-full bg-white/5 blur-3xl pointer-events-none" />
+        <div className="max-container relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
-            <h1 className="text-4xl md:text-5xl font-bold font-heading mb-4">
+            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-aqua">
+              Get in touch
+            </span>
+            <h1 className="mt-3 text-4xl md:text-5xl lg:text-6xl font-heading font-semibold tracking-tight">
               Contact Us
             </h1>
-            <p className="text-white/80 text-lg max-w-2xl mx-auto">
-              Get in touch with us for inquiries, quotes, or support
+            <p className="mt-4 max-w-2xl text-white/70 text-lg">
+              Get in touch with us for inquiries, quotes, or support.
             </p>
           </motion.div>
         </div>
@@ -99,15 +102,17 @@ export default function ContactPage() {
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  transition={{ duration: 0.4, delay: index * 0.1 }}
-                  className="p-6 rounded-[16px] bg-white border border-border/60 shadow-sm hover:shadow-lg transition-all duration-300 text-center"
+                  transition={{ duration: 0.4, delay: index * 0.08 }}
+                  className="bg-section rounded-card p-6 text-center hover:bg-mist transition-colors duration-300"
                 >
-                  <div className="w-12 h-12 mx-auto mb-4 rounded-full bg-light-blue flex items-center justify-center">
-                    <Icon className="w-6 h-6 text-primary-navy" />
+                  <div className="w-12 h-12 mx-auto mb-4 rounded-tile bg-white shadow-card flex items-center justify-center">
+                    <Icon className="w-6 h-6 text-aqua" />
                   </div>
-                  <h3 className="font-bold text-text-primary mb-2">{item.title}</h3>
+                  <h3 className="font-heading font-semibold text-ink mb-2">
+                    {item.title}
+                  </h3>
                   {item.details.map((detail) => (
-                    <p key={detail} className="text-sm text-text-secondary">
+                    <p key={detail} className="text-sm text-secondary">
                       {detail}
                     </p>
                   ))}
@@ -119,7 +124,7 @@ export default function ContactPage() {
       </section>
 
       {/* Form + Map */}
-      <section className="py-20 bg-section-bg">
+      <section className="py-20 lg:py-28 bg-section">
         <div className="max-container">
           <div className="grid lg:grid-cols-2 gap-12">
             {/* Form */}
@@ -129,140 +134,168 @@ export default function ContactPage() {
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
             >
-              <h2 className="text-2xl md:text-3xl font-bold font-heading text-primary-navy mb-2">
+              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-aqua">
+                Send a message
+              </span>
+              <h2 className="mt-3 text-2xl md:text-3xl font-heading font-semibold tracking-tight text-ink mb-2">
                 Send Us a Message
               </h2>
-              <p className="text-text-secondary mb-8">
-                Fill out the form and we&apos;ll get back to you within 24 hours
+              <p className="text-secondary mb-8">
+                Fill out the form and we&apos;ll get back to you within 24
+                hours.
               </p>
 
-              <form
-                onSubmit={handleSubmit(onSubmit)}
-                className="space-y-5"
-                noValidate
-              >
-                <div className="grid sm:grid-cols-2 gap-5">
-                  <div>
-                    <label
-                      htmlFor="name"
-                      className="block text-sm font-medium text-text-primary mb-1.5"
-                    >
-                      Full Name *
-                    </label>
-                    <input
-                      id="name"
-                      type="text"
-                      {...register("name")}
-                      className="w-full px-4 py-3 rounded-[10px] border border-border bg-white text-text-primary text-sm focus:outline-none focus:ring-2 focus:ring-accent-blue focus:border-transparent transition-all"
-                      placeholder="Your name"
-                    />
-                    {errors.name && (
-                      <p className="text-red-500 text-xs mt-1">
-                        {errors.name.message}
-                      </p>
-                    )}
-                  </div>
-                  <div>
-                    <label
-                      htmlFor="email"
-                      className="block text-sm font-medium text-text-primary mb-1.5"
-                    >
-                      Email Address *
-                    </label>
-                    <input
-                      id="email"
-                      type="email"
-                      {...register("email")}
-                      className="w-full px-4 py-3 rounded-[10px] border border-border bg-white text-text-primary text-sm focus:outline-none focus:ring-2 focus:ring-accent-blue focus:border-transparent transition-all"
-                      placeholder="your@email.com"
-                    />
-                    {errors.email && (
-                      <p className="text-red-500 text-xs mt-1">
-                        {errors.email.message}
-                      </p>
-                    )}
-                  </div>
-                </div>
-
-                <div className="grid sm:grid-cols-2 gap-5">
-                  <div>
-                    <label
-                      htmlFor="phone"
-                      className="block text-sm font-medium text-text-primary mb-1.5"
-                    >
-                      Phone Number *
-                    </label>
-                    <input
-                      id="phone"
-                      type="tel"
-                      {...register("phone")}
-                      className="w-full px-4 py-3 rounded-[10px] border border-border bg-white text-text-primary text-sm focus:outline-none focus:ring-2 focus:ring-accent-blue focus:border-transparent transition-all"
-                      placeholder="+91 98765 43210"
-                    />
-                    {errors.phone && (
-                      <p className="text-red-500 text-xs mt-1">
-                        {errors.phone.message}
-                      </p>
-                    )}
-                  </div>
-                  <div>
-                    <label
-                      htmlFor="subject"
-                      className="block text-sm font-medium text-text-primary mb-1.5"
-                    >
-                      Subject *
-                    </label>
-                    <input
-                      id="subject"
-                      type="text"
-                      {...register("subject")}
-                      className="w-full px-4 py-3 rounded-[10px] border border-border bg-white text-text-primary text-sm focus:outline-none focus:ring-2 focus:ring-accent-blue focus:border-transparent transition-all"
-                      placeholder="How can we help?"
-                    />
-                    {errors.subject && (
-                      <p className="text-red-500 text-xs mt-1">
-                        {errors.subject.message}
-                      </p>
-                    )}
-                  </div>
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="message"
-                    className="block text-sm font-medium text-text-primary mb-1.5"
-                  >
-                    Message *
-                  </label>
-                  <textarea
-                    id="message"
-                    rows={5}
-                    {...register("message")}
-                    className="w-full px-4 py-3 rounded-[10px] border border-border bg-white text-text-primary text-sm focus:outline-none focus:ring-2 focus:ring-accent-blue focus:border-transparent transition-all resize-none"
-                    placeholder="Tell us about your requirements..."
-                  />
-                  {errors.message && (
-                    <p className="text-red-500 text-xs mt-1">
-                      {errors.message.message}
-                    </p>
-                  )}
-                </div>
-
-                <button
-                  type="submit"
-                  disabled={isSubmitting}
-                  className="inline-flex items-center gap-2 px-8 py-3.5 bg-primary-navy text-white font-semibold text-sm rounded-[10px] hover:bg-dark-navy transition-all disabled:opacity-70 disabled:cursor-not-allowed"
+              {submitted ? (
+                <motion.div
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  className="flex items-start gap-3 rounded-tile border-l-4 border-aqua bg-white p-5 shadow-card"
                 >
-                  {isSubmitting ? (
-                    "Sending..."
-                  ) : (
-                    <>
-                      Send Message
-                      <SendHorizonal className="w-4 h-4" />
-                    </>
-                  )}
-                </button>
-              </form>
+                  <CheckCircle2 className="w-6 h-6 text-aqua shrink-0 mt-0.5" />
+                  <div>
+                    <p className="font-semibold text-ink">
+                      Thank you, your message has been sent.
+                    </p>
+                    <p className="text-sm text-secondary mt-1">
+                      We will get back to you within 24 hours.
+                    </p>
+                    <button
+                      onClick={() => setSubmitted(false)}
+                      className="press mt-3 text-sm font-semibold text-aqua hover:text-ink transition-colors"
+                    >
+                      Send another message
+                    </button>
+                  </div>
+                </motion.div>
+              ) : (
+                <form
+                  onSubmit={handleSubmit(onSubmit)}
+                  className="space-y-5"
+                  noValidate
+                >
+                  <div className="grid sm:grid-cols-2 gap-5">
+                    <div>
+                      <label
+                        htmlFor="name"
+                        className="block text-sm font-medium text-text-primary mb-1.5"
+                      >
+                        Full Name *
+                      </label>
+                      <input
+                        id="name"
+                        type="text"
+                        {...register("name")}
+                        className="w-full px-4 py-3 rounded-tile border border-border bg-white text-text-primary text-sm focus:outline-none focus:ring-2 focus:ring-aqua focus:border-transparent transition-all"
+                        placeholder="Your name"
+                      />
+                      {errors.name && (
+                        <p className="text-red-500 text-xs mt-1">
+                          {errors.name.message}
+                        </p>
+                      )}
+                    </div>
+                    <div>
+                      <label
+                        htmlFor="email"
+                        className="block text-sm font-medium text-text-primary mb-1.5"
+                      >
+                        Email Address *
+                      </label>
+                      <input
+                        id="email"
+                        type="email"
+                        {...register("email")}
+                        className="w-full px-4 py-3 rounded-tile border border-border bg-white text-text-primary text-sm focus:outline-none focus:ring-2 focus:ring-aqua focus:border-transparent transition-all"
+                        placeholder="your@email.com"
+                      />
+                      {errors.email && (
+                        <p className="text-red-500 text-xs mt-1">
+                          {errors.email.message}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+
+                  <div className="grid sm:grid-cols-2 gap-5">
+                    <div>
+                      <label
+                        htmlFor="phone"
+                        className="block text-sm font-medium text-text-primary mb-1.5"
+                      >
+                        Phone Number *
+                      </label>
+                      <input
+                        id="phone"
+                        type="tel"
+                        {...register("phone")}
+                        className="w-full px-4 py-3 rounded-tile border border-border bg-white text-text-primary text-sm focus:outline-none focus:ring-2 focus:ring-aqua focus:border-transparent transition-all"
+                        placeholder="+91 98110 45231"
+                      />
+                      {errors.phone && (
+                        <p className="text-red-500 text-xs mt-1">
+                          {errors.phone.message}
+                        </p>
+                      )}
+                    </div>
+                    <div>
+                      <label
+                        htmlFor="subject"
+                        className="block text-sm font-medium text-text-primary mb-1.5"
+                      >
+                        Subject *
+                      </label>
+                      <input
+                        id="subject"
+                        type="text"
+                        {...register("subject")}
+                        className="w-full px-4 py-3 rounded-tile border border-border bg-white text-text-primary text-sm focus:outline-none focus:ring-2 focus:ring-aqua focus:border-transparent transition-all"
+                        placeholder="How can we help?"
+                      />
+                      {errors.subject && (
+                        <p className="text-red-500 text-xs mt-1">
+                          {errors.subject.message}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="message"
+                      className="block text-sm font-medium text-text-primary mb-1.5"
+                    >
+                      Message *
+                    </label>
+                    <textarea
+                      id="message"
+                      rows={5}
+                      {...register("message")}
+                      className="w-full px-4 py-3 rounded-tile border border-border bg-white text-text-primary text-sm focus:outline-none focus:ring-2 focus:ring-aqua focus:border-transparent transition-all resize-none"
+                      placeholder="Tell us about your requirements..."
+                    />
+                    {errors.message && (
+                      <p className="text-red-500 text-xs mt-1">
+                        {errors.message.message}
+                      </p>
+                    )}
+                  </div>
+
+                  <button
+                    type="submit"
+                    disabled={isSubmitting}
+                    className="press inline-flex items-center gap-2 rounded-button bg-ink px-8 py-3.5 text-sm font-semibold text-white hover:bg-deep transition-all disabled:opacity-70 disabled:cursor-not-allowed"
+                  >
+                    {isSubmitting ? (
+                      "Sending..."
+                    ) : (
+                      <>
+                        Send Message
+                        <SendHorizonal className="w-4 h-4" />
+                      </>
+                    )}
+                  </button>
+                </form>
+              )}
             </motion.div>
 
             {/* Map */}
@@ -272,30 +305,33 @@ export default function ContactPage() {
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
             >
-              <h2 className="text-2xl md:text-3xl font-bold font-heading text-primary-navy mb-2">
+              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-aqua">
+                Visit us
+              </span>
+              <h2 className="mt-3 text-2xl md:text-3xl font-heading font-semibold tracking-tight text-ink mb-2">
                 Visit Our Office
               </h2>
-              <p className="text-text-secondary mb-8">
-                Drop by our office for a face-to-face consultation
+              <p className="text-secondary mb-8">
+                Drop by our office for a face-to-face consultation.
               </p>
 
-              <div className="rounded-[16px] overflow-hidden border border-border/60 shadow-sm h-[400px] bg-gray-100 flex items-center justify-center">
+              <div className="rounded-card overflow-hidden border border-border/60 bg-white h-[400px] flex items-center justify-center">
                 <div className="text-center p-8">
-                  <MapPin className="w-12 h-12 text-primary-navy mx-auto mb-3" />
-                  <p className="font-semibold text-text-primary mb-1">
+                  <MapPin className="w-12 h-12 text-aqua mx-auto mb-3" />
+                  <p className="font-heading font-semibold text-ink mb-1">
                     Popli Solutions
                   </p>
-                  <p className="text-sm text-text-secondary">
-                    123 Industrial Area, Sector-12
+                  <p className="text-sm text-secondary">
+                    Plot 17, Sector 12
                   </p>
-                  <p className="text-sm text-text-secondary mb-4">
-                    Gurugram, Haryana - 122001
+                  <p className="text-sm text-secondary mb-5">
+                    Gurugram, Haryana 122001
                   </p>
                   <a
                     href="https://maps.google.com/?q=Gurugram+Haryana"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-5 py-2.5 bg-primary-navy text-white text-sm font-semibold rounded-[10px] hover:bg-dark-navy transition-all"
+                    className="press inline-flex items-center gap-2 rounded-button bg-ink px-5 py-2.5 text-sm font-semibold text-white hover:bg-deep"
                   >
                     <MapPin className="w-4 h-4" />
                     View on Google Maps

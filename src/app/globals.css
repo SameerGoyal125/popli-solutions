@@ -1,46 +1,95 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-primary-navy: #003B7A;
-  --color-dark-navy: #002B5B;
-  --color-accent-blue: #0E74C8;
-  --color-light-blue: #EAF5FD;
-  --color-section-bg: #F8FAFC;
-  --color-text-primary: #1F2937;
-  --color-text-secondary: #6B7280;
-  --color-border: #E5E7EB;
+  /* ── Brand palette: deep ink-teal navy + single desaturated aqua accent ── */
+  --color-ink: #0a2e46; /* primary deep navy-teal */
+  --color-deep: #061e30; /* darkest surface (footer, hero banners) */
+  --color-aqua: #0e7490; /* the one accent — water teal, desaturated */
+  --color-mist: #e9f3f4; /* light aqua tint */
+  --color-section: #f3f7f8; /* alternate section background */
+  --color-text-primary: #16293a;
+  --color-text-secondary: #4e6a7d;
+  --color-border: #dce7ea;
 
-  --font-heading: "Montserrat", sans-serif;
-  --font-body: "Inter", sans-serif;
+  /* ── Typography ── */
+  --font-heading: "Space Grotesk", sans-serif;
+  --font-body: "Manrope", sans-serif;
 
-  --radius-card: 16px;
-  --radius-button: 10px;
+  /* ── Radius scale: soft containers, tighter inners ── */
+  --radius-card: 18px;
+  --radius-tile: 12px;
+  --radius-button: 8px;
 }
 
 :root {
   --background: #ffffff;
-  --foreground: #1F2937;
+  --foreground: #16293a;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-body);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+/* ── Film grain over everything — breaks digital flatness ── */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+}
+
+/* ── Headline safety: no orphaned words ── */
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+/* ── Focus ring for keyboard navigation ── */
+*:focus-visible {
+  outline: 2px solid var(--color-aqua);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--color-mist);
+  color: var(--color-ink);
 }
 
 @layer utilities {
   .max-container {
     @apply mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-8;
   }
-}
 
-/* Smooth scrolling */
-html {
-  scroll-behavior: smooth;
-}
+  /* Shared press feedback for all interactive elements */
+  .press {
+    @apply transition-all duration-200 active:scale-[0.98];
+  }
 
-/* Focus styles for accessibility */
-*:focus-visible {
-  outline: 2px solid var(--color-accent-blue);
-  outline-offset: 2px;
+  /* Tabular figures for data / stats */
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Subtle aqua-tinted shadow family (single consistent light source) */
+  .shadow-card {
+    box-shadow: 0 1px 2px rgba(10, 46, 70, 0.05), 0 8px 24px -12px rgba(10, 46, 70, 0.14);
+  }
+  .shadow-card-hover {
+    box-shadow: 0 2px 4px rgba(10, 46, 70, 0.06), 0 18px 40px -16px rgba(14, 116, 144, 0.28);
+  }
 }
